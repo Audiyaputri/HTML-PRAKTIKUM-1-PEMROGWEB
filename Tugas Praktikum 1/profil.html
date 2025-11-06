@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JAJANNMAUDYE - Profil</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #fff9fb;
+        margin: 0;
+        /* Struktur Grid Utama Dipertahankan */
+        display: grid;
+        grid-template-areas:
+          "area1 area2 area2 area2"
+          "area3 area4 area4 area4"
+          "area3 area4 area4 area4"
+          "footer footer footer footer";
+        grid-template-columns: 1fr 1fr 1fr 1.5fr;
+        grid-template-rows: auto auto 1fr auto;
+        min-height: 100vh;
+        color: #444;
+      }
+
+      /* AREA 1 (Header Teks) */
+      header {
+        grid-area: area1;
+        background: linear-gradient(135deg, #a8c5ff, #f9a8d4);
+        color: #fff;
+        text-align: center;
+        padding: 10px;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        line-height: 1.3;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+      }
+
+      /* AREA 2 (Navigasi) */
+      nav {
+        grid-area: area2 / area2 / area2 / area5;
+        background-color: #b8cfff;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        flex-wrap: wrap;
+        padding: 10px;
+        border-bottom: 2px solid #ffd6e8;
+      }
+
+      nav a {
+        color: #4b4b4b;
+        text-decoration: none;
+        font-weight: 500;
+        background-color: #fce4ec;
+        padding: 8px 16px;
+        border-radius: 25px;
+        transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s;
+        margin: 4px;
+      }
+
+      nav a:hover {
+        background-color: #a8c5ff;
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      /* AREA 3 (Sidebar/Aside) */
+      aside {
+        grid-area: area3 / area1 / area4 / area1;
+        background-color: #fdf2f8;
+        padding: 25px 20px;
+        border-right: 2px solid #e8def8;
+        border-radius: 0 0 10px 0;
+        align-self: stretch;
+      }
+
+      aside h3 {
+        color: #e980b8;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-align: center;
+        border-bottom: 2px solid #f9a8d4;
+        padding-bottom: 8px;
+      }
+
+      aside ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      aside li {
+        background-color: #f3e8ff;
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 12px;
+        text-align: left;
+        font-size: 15px;
+      }
+
+      /* AREA 4 (Main Content - Profil) */
+      main {
+        grid-area: area4 / area2 / area4 / area5;
+        padding: 30px;
+        background-color: #ffffff;
+        border-radius: 10px;
+        margin: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Pusatkan konten utama */
+        gap: 20px;
+      }
+
+      main h2 {
+        color: #a8c5ff;
+        text-align: center;
+        margin-top: 0;
+      }
+
+      /* Gambar Profil */
+      main img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 50%; /* Membuat gambar bundar */
+        border: 4px solid #f9a8d4; /* Border warna pink */
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+      }
+
+      main img:hover {
+        transform: scale(1.05); /* Sedikit zoom saat hover */
+      }
+
+      /* Gaya Tabel Profil */
+      main table {
+        width: 100%;
+        max-width: 500px; /* Batasi lebar tabel */
+        border-collapse: collapse;
+        text-align: left;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      main th,
+      main td {
+        padding: 12px 15px;
+        border: 1px solid #f9a8d450;
+      }
+
+      main th {
+        background-color: #b8cfff; /* Warna header konsisten */
+        color: #444;
+        font-weight: 600;
+        width: 35%; /* Beri ruang pada kolom header */
+      }
+
+      main td {
+        background-color: #f7f3ff; /* Warna body konsisten */
+      }
+
+      main tr:hover td {
+        background-color: #e8def8; /* Efek hover pada baris */
+      }
+
+      /* Kutipan */
+      main p {
+        background-color: #fce4ec; /* Warna pink muda dari nav a */
+        padding: 15px;
+        border-left: 5px solid #e980b8; /* Garis pink gelap */
+        border-radius: 8px;
+        margin: 20px 0 0;
+        text-align: center;
+        font-style: italic;
+        color: #666;
+        max-width: 500px;
+        line-height: 1.5;
+      }
+
+      /* AREA FOOTER */
+      footer {
+        grid-area: footer / area1 / footer / area5;
+        background: linear-gradient(135deg, #a8c5ff, #f9a8d4);
+        color: white;
+        padding: 20px;
+        font-size: 15px;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        text-align: center;
+        font-weight: 500;
+      }
+
+      /* Media Queries */
+      @media (max-width: 1024px) {
+        body {
+          grid-template-columns: 200px 1fr 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        body {
+          grid-template-areas:
+            "area1 area1 area1 area1"
+            "area2 area2 area2 area2"
+            "area3 area3 area3 area3"
+            "area4 area4 area4 area4"
+            "area4 area4 area4 area4"
+            "footer footer footer footer";
+          grid-template-columns: 1fr;
+          grid-template-rows: auto auto auto 1fr auto;
+        }
+
+        nav {
+          grid-area: area2;
+          justify-content: center;
+        }
+        aside {
+          grid-area: area3;
+          border-right: none;
+          border-bottom: 2px solid #e8def8;
+          border-radius: 0;
+        }
+        main {
+          grid-area: area4;
+          margin: 10px;
+          padding: 20px;
+        }
+
+        main table {
+          max-width: 100%;
+        }
+
+        footer {
+          grid-area: footer;
+          padding: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      JAJANN.MAUDYE<br />
+      Snack Risol & Donat Lezat
+    </header>
+
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="tentang.html">Tentang Kami</a>
+      <a href="menu.html">Menu</a>
+      <a href="pesan.html">Pesan</a>
+      <a href="lokasi.html">Lokasi</a>
+      <a href="profil.html">Profil Mahasiswa</a>
+    </nav>
+
+    <aside>
+      <h3>INFORMATIONS</h3>
+      <ul>
+        <li>Tugas: PRAKTIKUM 1</li>
+        <li>Mata Kuliah: Pemrograman Web</li>
+        <li>Dosen: Abdi Pandu Kusuma, S.Kom,M.T</li>
+      </ul>
+    </aside>
+
+    <main>
+      <h2>Profil Mahasiswa Pembuat Website</h2>
+
+      <img src="img/me.jpg" alt="Foto Mahasiswa" />
+
+      <table>
+        <tr>
+          <th>Nama</th>
+          <td>Audiya Putri Ramadhani</td>
+        </tr>
+        <tr>
+          <th>NIM</th>
+          <td>24104410052</td>
+        </tr>
+        <tr>
+          <th>Program Studi</th>
+          <td>Teknik Informatika</td>
+        </tr>
+        <tr>
+          <th>Kampus</th>
+          <td>Universias Islam Balitar, BLITAR</td>
+        </tr>
+      </table>
+
+      <p style="margin-top: 20px; font-style: italic">
+        “Saya membuat website JAJANNMAUDYE untuk menggabungkan kreativitas dan
+        teknologi dalam dunia kuliner. Semoga bisa menginspirasi dan mempermudah
+        promosi usaha kecil!”
+      </p>
+    </main>
+
+    <footer>© 2024 JAJANNMAUDYE | Snack Lezat Buatan Homemade</footer>
+  </body>
+</html>

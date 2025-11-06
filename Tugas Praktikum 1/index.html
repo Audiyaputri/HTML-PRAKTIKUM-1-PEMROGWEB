@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JAJANNMAUDYE - Risol & Donat</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #fff9fb;
+        margin: 0;
+        display: grid;
+        grid-template-areas:
+          "area1 area2 area2 area2"
+          "area3 area4 area4 area4"
+          "area3 area4 area4 area4"
+          "area7 area8 area10 area10"
+          "area9 area8 area10 area10";
+        grid-template-columns: 1fr 1fr 1fr 1.5fr;
+        grid-template-rows: auto auto 1fr auto auto;
+        min-height: 100vh;
+        color: #444;
+      }
+
+      /* AREA 1 (Header Teks) */
+      header {
+        grid-area: area1;
+        background: linear-gradient(135deg, #a8c5ff, #f9a8d4);
+        color: #fff;
+        text-align: center;
+        padding: 10px;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        line-height: 1.3;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+      }
+
+      /* AREA 2 (Navigasi) */
+      /* Area 2 harus membentang dari kolom 2 sampai 4 (atau 5 jika kita anggap area4 adalah kolom 5) */
+      nav {
+        grid-area: area2 / area2 / area2 / area5;
+        background-color: #b8cfff;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        flex-wrap: wrap;
+        padding: 10px;
+        border-bottom: 2px solid #ffd6e8;
+      }
+
+      nav a {
+        color: #4b4b4b;
+        text-decoration: none;
+        font-weight: 500;
+        background-color: #fce4ec;
+        padding: 8px 16px;
+        border-radius: 25px;
+        transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s;
+        margin: 4px;
+      }
+
+      nav a:hover {
+        background-color: #a8c5ff;
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      /* AREA 3 (Sidebar/Aside) */
+      /* Area 3 membentang dari baris 2 sampai 3 di kolom 1 */
+      aside {
+        grid-area: area3 / area1 / area4 / area1;
+        background-color: #fdf2f8;
+        padding: 25px 20px;
+        border-right: 2px solid #e8def8;
+        border-radius: 0 0 10px 0;
+        /* Tambahkan align-self: stretch agar aside mengisi seluruh ruang yang tersedia di kolomnya */
+        align-self: stretch;
+      }
+
+      aside h3 {
+        color: #e980b8;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-align: center;
+        border-bottom: 2px solid #f9a8d4;
+        padding-bottom: 8px;
+      }
+
+      aside ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      aside li {
+        background-color: #f3e8ff;
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 12px;
+        text-align: center;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+        font-size: 15px;
+      }
+
+      aside li:hover {
+        background-color: #e0d4fc;
+        transform: translateX(5px);
+      }
+
+      /* AREA 4, 5, 6 (Main Content) */
+      /* Area 4/5/6 membentang dari baris 2 sampai 3 di kolom 2 sampai 4 */
+      main {
+        grid-area: area4 / area2 / area4 / area5;
+        padding: 30px;
+        background-color: #ffffff;
+        border-radius: 10px;
+        margin: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      /* Mengubah Main agar kolom 4, 5, 6 sesuai gambar */
+      /* Area 4 adalah judul dan deskripsi */
+      /* Area 5 & 6 adalah kolom menu di bawahnya. Karena ada 2 kolom menu, Main harus menjadi kontainer grid/flex untuk 4, 5, dan 6. */
+      main {
+        grid-area: area4 / area2 / area4 / area5; /* Menjangkau kolom 2-4 dan baris 2-3 (karena area4/area4/area4 di grid-template-areas) */
+        padding: 30px;
+        background-color: #ffffff;
+        border-radius: 10px;
+        margin: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        display: grid; /* Mengubah Main menjadi grid untuk menampung Area 4, 5, 6 */
+        grid-template-columns: 1fr 1fr; /* 2 Kolom untuk Area 5 dan 6 */
+        grid-template-rows: auto 1fr; /* Baris 1 untuk Area 4, Baris 2 untuk Area 5 & 6 */
+        grid-template-areas:
+          "judul judul"
+          "kolom5 kolom6";
+        gap: 20px;
+      }
+
+      main .judul {
+        grid-area: judul; /* Area 4 - Membentang 2 kolom */
+      }
+
+      main .kolom:nth-child(2) {
+        grid-area: kolom5; /* Area 5 */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 15px;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        transition: box-shadow 0.3s;
+      }
+
+      main .kolom:nth-child(3) {
+        grid-area: kolom6; /* Area 6 */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 15px;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        transition: box-shadow 0.3s;
+      }
+
+      /* Hapus gaya kolom lama, ganti dengan yang di atas */
+      /* main .kolom {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 15px;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        transition: box-shadow 0.3s;
+    } */
+
+      main .kolom:hover {
+        box-shadow: 0 6px 15px rgba(168, 197, 255, 0.4);
+      }
+
+      main .kolom h3 {
+        color: #e980b8;
+        margin-top: 10px;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+
+      /* Gambar Diperkecil (50%) */
+      img {
+        max-width: 50%;
+        height: auto;
+        border-radius: 15px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        margin: 10px 0;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      img:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      /* AREA 7, 8, 9, 10 (Footer) */
+      footer {
+        grid-area: area7 / area1 / area6 / area5;
+        background: linear-gradient(135deg, #a8c5ff, #f9a8d4);
+        color: white;
+        padding: 20px;
+        font-size: 15px;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        display: grid;
+        grid-template-areas:
+          "box7 box8 box10"
+          "box7 box9 box10";
+        grid-template-columns: 1.2fr 1.5fr 2fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 15px;
+        align-items: stretch;
+        justify-content: center;
+      }
+
+      footer .box:nth-child(1) {
+        grid-area: box7;
+      }
+      footer .box:nth-child(2) {
+        grid-area: box8;
+      }
+      footer .box:nth-child(3) {
+        grid-area: box10;
+      }
+      footer .box:nth-child(4) {
+        grid-area: box9;
+      }
+
+      /* Style Detail Box (Tidak Diubah) */
+      footer .box {
+        text-align: center;
+        padding: 15px;
+        background-color: rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+      }
+
+      /* Area 8: Pesan Sekarang - Tambahkan flex agar elemen Form di tengah */
+      footer .box:nth-child(2) {
+        justify-content: center;
+      }
+
+      /* Area 9: Kontak - Rata kiri seperti di gambar */
+      footer .box:nth-child(4) {
+        text-align: left;
+        padding-left: 30px;
+        justify-content: center;
+      }
+
+      footer h4 {
+        color: #fce4ec;
+        margin-top: 0;
+        margin-bottom: 15px;
+        font-weight: 600;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        padding-bottom: 5px;
+      }
+
+      footer table {
+        width: 90%;
+        margin: 10px auto;
+        border-collapse: collapse;
+        font-size: 14px;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      /* Mengatur form agar inputnya lebih rapi dan di tengah (Area 8) */
+      footer form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      footer th,
+      footer td {
+        padding: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        text-align: left;
+      }
+
+      footer th {
+        background-color: rgba(0, 0, 0, 0.2);
+        font-weight: 500;
+      }
+
+      footer form input {
+        width: 90%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: none;
+        border-radius: 5px;
+        font-family: inherit;
+        color: #444;
+      }
+
+      footer form button {
+        background-color: #fce4ec;
+        color: #4b4b4b;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background-color 0.3s;
+        text-transform: uppercase;
+      }
+
+      footer iframe {
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        min-height: 250px;
+        margin: 10px 0 0 0;
+        border-radius: 8px;
+      }
+
+      footer .box p {
+        margin: 8px 0;
+        text-align: left;
+        font-size: 14px;
+      }
+
+      /* Media Queries tetap dipertahankan untuk responsif, namun disesuaikan sedikit */
+      @media (max-width: 1024px) {
+        body {
+          /* Perbaikan: Ganti 1fr 1fr 1fr agar 3 kolom di tengah lebarnya sama */
+          grid-template-columns: 200px 1fr 1fr 1fr;
+        }
+
+        footer {
+          grid-template-columns: 1fr 1fr;
+          grid-template-areas:
+            "box7 box10"
+            "box8 box10"
+            "box9 box9";
+        }
+      }
+
+      @media (max-width: 768px) {
+        body {
+          grid-template-areas:
+            "area1 area1 area1 area1"
+            "area2 area2 area2 area2"
+            "area3 area3 area3 area3"
+            "area4 area4 area4 area4"
+            "area4 area4 area4 area4"
+            "area7 area7 area7 area7"
+            "area8 area8 area8 area8"
+            "area9 area9 area9 area9"
+            "area10 area10 area10 area10";
+          grid-template-columns: 1fr;
+          grid-template-rows: auto auto auto 1fr auto auto auto auto auto;
+        }
+
+        footer {
+          grid-template-columns: 1fr;
+          grid-template-areas:
+            "box7"
+            "box8"
+            "box9"
+            "box10";
+          gap: 10px;
+        }
+
+        footer .box:nth-child(4) {
+          text-align: center;
+          padding-left: 15px;
+        }
+
+        footer .box p {
+          text-align: center;
+        }
+
+        header {
+          grid-area: area1;
+        }
+        nav {
+          grid-area: area2;
+          justify-content: center;
+        }
+        aside {
+          grid-area: area3;
+          border-right: none;
+          border-bottom: 2px solid #e8def8;
+          border-radius: 0;
+        }
+        main {
+          /* Perbaikan: Main juga harus membentang penuh di mobile */
+          grid-area: area4;
+          display: flex; /* Kembalikan ke flex atau column saat mobile */
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- AREA 1 -->
+    <header>
+      JAJANN.MAUDYE<br />
+      Risol & Donat Lezat
+    </header>
+
+    <!-- AREA 2 -->
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="tentang.html">Tentang Kami</a>
+      <a href="menu.html">Menu</a>
+      <a href="pesan.html">Pesan</a>
+      <a href="lokasi.html">Lokasi</a>
+      <a href="profil.html">Profil Mahasiswa</a>
+    </nav>
+
+    <!-- AREA 3 -->
+    <aside>
+      <h3>Menu Favorit</h3>
+      <ul>
+        <li>Risol Mayo Pedas</li>
+        <li>Risol Smoke Beef</li>
+        <li>Donat Coklat</li>
+        <li>Donat Keju</li>
+        <li>Mini Donat Mix</li>
+      </ul>
+    </aside>
+
+    <!-- AREA 4,5,6 -->
+    <main>
+      <div class="judul">
+        <h2><center>Selamat Datang di JAJANNMAUDYE!</center></h2>
+        <p style="text-align: center">
+          Kami menyajikan snack homemade dengan rasa spesial, cocok untuk semua
+          suasana.
+        </p>
+      </div>
+
+      <div class="kolom">
+        <img src="img/risolmayo.jpg" alt="Risol Mayones" />
+        <h3>Risol Mayones</h3>
+        <p>
+          Risol isi smoked beef dan mayones creamy, digoreng renyah setiap hari.
+        </p>
+      </div>
+
+      <div class="kolom">
+        <img src="img/donat.jpg" alt="Donat Empuk" />
+        <h3>Donat Topping</h3>
+        <p>
+          Donat lembut dan manis pas, tersedia berbagai varian topping
+          favoritmu!
+        </p>
+      </div>
+    </main>
+
+    <!-- AREA 7–10 -->
+    <footer>
+      <div class="box">
+        <h4>Harga Menu</h4>
+        <table>
+          <tr>
+            <th>Menu</th>
+            <th>Harga</th>
+          </tr>
+          <tr>
+            <td>Risol Mayo</td>
+            <td>Rp5.000</td>
+          </tr>
+          <tr>
+            <td>Donat Coklat</td>
+            <td>Rp4.000</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="box">
+        <h4>Pesan Sekarang</h4>
+        <form>
+          <input type="text" placeholder="Nama" required /><br /><br />
+          <input
+            type="number"
+            placeholder="Jumlah Pesanan"
+            required
+          /><br /><br />
+          <button type="submit">Kirim</button>
+        </form>
+      </div>
+
+      <div class="box">
+        <h4>Temukan Kami</h4>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1128.9812197793763!2d112.17564826960096!3d-8.086342999496377!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zOMKwMDUnMTAuOCJTIDExMsKwMTAnMzQuNyJF!5e1!3m2!1sid!2sid!4v1762441361601!5m2!1sid!2sid"
+          width="400"
+          height="300"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <div class="box">
+        <h4 style="text-align: center"><b>Kontak</b></h4>
+        <p>📞 0857-0827-3233</p>
+        <p>📧 Instagram @jajann.maudye</p>
+        <p>📍 Kota Blitar</p>
+      </div>
+    </footer>
+  </body>
+</html>

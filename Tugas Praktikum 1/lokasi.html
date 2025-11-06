@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JAJANNMAUDYE - Lokasi</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #fff9fb;
+        margin: 0;
+        /* Struktur Grid Utama Dipertahankan */
+        display: grid;
+        grid-template-areas:
+          "area1 area2 area2 area2"
+          "area3 area4 area4 area4"
+          "area3 area4 area4 area4"
+          "footer footer footer footer";
+        grid-template-columns: 1fr 1fr 1fr 1.5fr;
+        grid-template-rows: auto auto 1fr auto;
+        min-height: 100vh;
+        color: #444;
+      }
+
+      /* AREA 1 (Header Teks) */
+      header {
+        grid-area: area1;
+        background: linear-gradient(135deg, #a8c5ff, #f9a8d4);
+        color: #fff;
+        text-align: center;
+        padding: 10px;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        line-height: 1.3;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+      }
+
+      /* AREA 2 (Navigasi) */
+      nav {
+        grid-area: area2 / area2 / area2 / area5;
+        background-color: #b8cfff;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        flex-wrap: wrap;
+        padding: 10px;
+        border-bottom: 2px solid #ffd6e8;
+      }
+
+      nav a {
+        color: #4b4b4b;
+        text-decoration: none;
+        font-weight: 500;
+        background-color: #fce4ec;
+        padding: 8px 16px;
+        border-radius: 25px;
+        transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s;
+        margin: 4px;
+      }
+
+      nav a:hover {
+        background-color: #a8c5ff;
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      /* AREA 3 (Sidebar/Aside) */
+      aside {
+        grid-area: area3 / area1 / area4 / area1;
+        background-color: #fdf2f8;
+        padding: 25px 20px;
+        border-right: 2px solid #e8def8;
+        border-radius: 0 0 10px 0;
+        align-self: stretch;
+      }
+
+      aside h3 {
+        color: #e980b8;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-align: center;
+        border-bottom: 2px solid #f9a8d4;
+        padding-bottom: 8px;
+      }
+
+      aside ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      aside li {
+        background-color: #f3e8ff;
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 12px;
+        text-align: left;
+        font-size: 15px;
+        transition: background-color 0.3s, transform 0.2s;
+      }
+
+      aside li:hover {
+        background-color: #e0d4fc;
+      }
+
+      /* AREA 4 (Main Content - Lokasi) */
+      main {
+        grid-area: area4 / area2 / area4 / area5;
+        padding: 30px;
+        background-color: #ffffff;
+        border-radius: 10px;
+        margin: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      main h2 {
+        color: #a8c5ff;
+        text-align: center;
+        margin-top: 0;
+      }
+
+      main p {
+        max-width: 600px;
+      }
+
+      /* Gaya Iframe Google Maps */
+      main iframe {
+        width: 90%;
+        max-width: 800px;
+        height: 400px; /* Tinggi yang cukup untuk peta */
+        border: 4px solid #b8cfff; /* Border biru muda yang konsisten */
+        border-radius: 10px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        transition: border-color 0.3s;
+      }
+
+      main iframe:hover {
+        border-color: #a8c5ff; /* Border yang lebih gelap saat hover */
+      }
+
+      /* Gaya Informasi Kontak */
+      .info {
+        width: 90%;
+        max-width: 600px;
+        padding: 20px;
+        background-color: #fdf2f8; /* Warna pink muda dari aside */
+        border-radius: 10px;
+        border-left: 5px solid #e980b8; /* Garis pink dari aside h3 */
+      }
+
+      .info h3 {
+        color: #e980b8;
+        margin-top: 0;
+        border-bottom: 1px dashed #f9a8d4;
+        padding-bottom: 5px;
+        font-weight: 600;
+      }
+
+      .info p {
+        margin: 8px 0;
+        text-align: left;
+      }
+
+      /* AREA FOOTER */
+      footer {
+        grid-area: footer / area1 / footer / area5;
+        background: linear-gradient(135deg, #a8c5ff, #f9a8d4);
+        color: white;
+        padding: 20px;
+        font-size: 15px;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        text-align: center;
+        font-weight: 500;
+      }
+
+      /* Media Queries */
+      @media (max-width: 1024px) {
+        body {
+          grid-template-columns: 200px 1fr 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        body {
+          grid-template-areas:
+            "area1 area1 area1 area1"
+            "area2 area2 area2 area2"
+            "area3 area3 area3 area3"
+            "area4 area4 area4 area4"
+            "area4 area4 area4 area4"
+            "footer footer footer footer";
+          grid-template-columns: 1fr;
+          grid-template-rows: auto auto auto 1fr auto;
+        }
+
+        nav {
+          grid-area: area2;
+          justify-content: center;
+        }
+        aside {
+          grid-area: area3;
+          border-right: none;
+          border-bottom: 2px solid #e8def8;
+          border-radius: 0;
+        }
+        main {
+          grid-area: area4;
+          margin: 10px;
+          padding: 20px;
+        }
+
+        main iframe {
+          height: 300px; /* Kurangi tinggi di mobile */
+          width: 100%;
+        }
+
+        .info {
+          width: 100%;
+        }
+
+        footer {
+          grid-area: footer;
+          padding: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      JAJANN.MAUDYE<br />
+      Snack Risol & Donat Lezat
+    </header>
+
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="tentang.html">Tentang Kami</a>
+      <a href="menu.html">Menu</a>
+      <a href="pesan.html">Pesan</a>
+      <a href="lokasi.html">Lokasi</a>
+      <a href="profil.html">Profil Mahasiswa</a>
+    </nav>
+
+    <aside>
+      <h3>Cabang Kami</h3>
+      <ul>
+        <li>JAJANN.MAUDYE Kalasan (PUSAT)</li>
+        <li>JAJANN.MAUDYE Merdeka Streatfood</li>
+        <li>JAJANN.MAUDYE Koperasi UNISBA</li>
+      </ul>
+    </aside>
+
+    <main>
+      <h2>Lokasi JAJANN.MAUDYE</h2>
+
+      <p style="text-align: center">
+        Kunjungi kami di lokasi berikut atau pesan online dari rumahmu!
+      </p>
+
+      <!-- IFRAME GOOGLE MAPS -->
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1128.9812197793763!2d112.17564826960096!3d-8.086342999496377!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zOMKwMDUnMTAuOCJTIDExMsKwMTAnMzQuNyJF!5e1!3m2!1sid!2sid!4v1762441361601!5m2!1sid!2sid"
+        width="400"
+        height="300"
+        style="border: 0"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+
+      <div class="info">
+        <h3 style="text-align: center">Alamat Pusat</h3>
+        <p>Jl. Kalasan Barat, No. 21, Bendogerit, Kota Blitar</p>
+        <p>📞 0857-0827-3233 | 📧 Instagram @jajann.maudye</p>
+        <p>Jam Buka: Senin–Minggu, 08.00 – 20.00 WIB</p>
+      </div>
+    </main>
+
+    <footer>© 2024 JAJANNMAUDYE | Snack Lezat Buatan Homemade</footer>
+  </body>
+</html>

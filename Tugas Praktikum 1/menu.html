@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JAJANNMAUDYE - Menu</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #fff9fb;
+        margin: 0;
+        /* Struktur Grid Utama Dipertahankan */
+        display: grid;
+        grid-template-areas:
+          "area1 area2 area2 area2"
+          "area3 area4 area4 area4"
+          "area3 area4 area4 area4"
+          "footer footer footer footer"; /* Untuk halaman menu, footer sederhana */
+        grid-template-columns: 1fr 1fr 1fr 1.5fr;
+        grid-template-rows: auto auto 1fr auto;
+        min-height: 100vh;
+        color: #444;
+      }
+
+      /* AREA 1 (Header Teks) */
+      header {
+        grid-area: area1;
+        background: linear-gradient(135deg, #a8c5ff, #f9a8d4);
+        color: #fff;
+        text-align: center;
+        padding: 10px;
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        line-height: 1.3;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+      }
+
+      /* AREA 2 (Navigasi) */
+      nav {
+        grid-area: area2 / area2 / area2 / area5;
+        background-color: #b8cfff;
+        display: flex;
+        align-items: center;
+        justify-content: space-evenly;
+        flex-wrap: wrap;
+        padding: 10px;
+        border-bottom: 2px solid #ffd6e8;
+      }
+
+      nav a {
+        color: #4b4b4b;
+        text-decoration: none;
+        font-weight: 500;
+        background-color: #fce4ec;
+        padding: 8px 16px;
+        border-radius: 25px;
+        transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s;
+        margin: 4px;
+      }
+
+      nav a:hover {
+        background-color: #a8c5ff;
+        color: white;
+        transform: translateY(-2px);
+      }
+
+      /* AREA 3 (Sidebar/Aside) */
+      aside {
+        grid-area: area3 / area1 / area4 / area1;
+        background-color: #fdf2f8;
+        padding: 25px 20px;
+        border-right: 2px solid #e8def8;
+        border-radius: 0 0 10px 0;
+        align-self: stretch;
+      }
+
+      aside h3 {
+        color: #e980b8;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-align: center;
+        border-bottom: 2px solid #f9a8d4;
+        padding-bottom: 8px;
+      }
+
+      aside ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      aside li {
+        background-color: #f3e8ff;
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 12px;
+        text-align: center;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+        font-size: 15px;
+      }
+
+      aside li:hover {
+        background-color: #e0d4fc;
+        transform: translateX(5px);
+      }
+
+      /* AREA 4 (Main Content) - Disesuaikan untuk Halaman Menu (Tabel) */
+      main {
+        grid-area: area4 / area2 / area4 / area5;
+        padding: 30px;
+        background-color: #ffffff;
+        border-radius: 10px;
+        margin: 15px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      main h2 {
+        color: #a8c5ff;
+        text-align: center;
+        margin-top: 0;
+      }
+
+      /* Gaya Tabel Menu */
+      main table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        border-radius: 10px;
+        overflow: hidden; /* Penting untuk radius di tabel */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      main th,
+      main td {
+        padding: 12px 15px;
+        border: 1px solid #f9a8d450;
+      }
+
+      main th {
+        background-color: #b8cfff;
+        color: #444;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      main tr:nth-child(even) {
+        background-color: #f7f3ff;
+      }
+
+      main tr:hover {
+        background-color: #e8def8;
+      }
+
+      /* Kolom Pemesanan */
+      main td:last-child {
+        text-align: center;
+      }
+
+      /* Gambar di Tabel */
+      main img {
+        max-width: 80px;
+        height: auto;
+        border-radius: 8px;
+        display: block;
+        margin: 0 auto;
+        box-shadow: none;
+        transition: transform 0.3s ease; /* Tambahkan transisi untuk efek halus */
+      }
+      main img:hover {
+        transform: scale(1.15);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Tombol Pesan */
+      .pesan-btn {
+        background-color: #e980b8;
+        color: white;
+        text-decoration: none;
+        padding: 6px 12px;
+        border-radius: 5px;
+        font-weight: 500;
+        display: inline-block;
+        transition: background-color 0.3s;
+      }
+
+      .pesan-btn:hover {
+        background-color: #d16b9f;
+      }
+
+      /* AREA FOOTER */
+      footer {
+        grid-area: footer / area1 / footer / area5;
+        background: linear-gradient(135deg, #a8c5ff, #f9a8d4);
+        color: white;
+        padding: 20px;
+        font-size: 15px;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        text-align: center;
+        font-weight: 500;
+      }
+
+      /* Media Queries tetap dipertahankan untuk responsif */
+      @media (max-width: 1024px) {
+        body {
+          grid-template-columns: 200px 1fr 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        body {
+          grid-template-areas:
+            "area1 area1 area1 area1"
+            "area2 area2 area2 area2"
+            "area3 area3 area3 area3"
+            "area4 area4 area4 area4"
+            "area4 area4 area4 area4"
+            "footer footer footer footer";
+          grid-template-columns: 1fr;
+          grid-template-rows: auto auto auto 1fr auto;
+        }
+
+        nav {
+          grid-area: area2;
+          justify-content: center;
+        }
+        aside {
+          grid-area: area3;
+          border-right: none;
+          border-bottom: 2px solid #e8def8;
+          border-radius: 0;
+        }
+        main {
+          grid-area: area4;
+          margin: 10px;
+          padding: 10px;
+          overflow-x: auto; /* Untuk membuat tabel bisa digulir di mobile */
+        }
+
+        main table {
+          width: 700px; /* Paksa lebar tabel agar tidak terlalu sempit */
+        }
+
+        main th,
+        main td {
+          padding: 8px;
+          font-size: 14px;
+        }
+
+        main img {
+          max-width: 60px;
+        }
+
+        footer {
+          grid-area: footer;
+          padding: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      JAJANN.MAUDYE<br />
+      Snack Risol & Donat Lezat
+    </header>
+
+    <nav>
+      <a href="index.html">Beranda</a>
+      <a href="tentang.html">Tentang Kami</a>
+      <a href="menu.html">Menu</a>
+      <a href="order.html">Pesan</a>
+      <a href="lokasi.html">Lokasi</a>
+      <a href="profil.html">Profil Mahasiswa</a>
+    </nav>
+
+    <aside>
+      <h3>Kategori Menu</h3>
+      <ul>
+        <li>Risol</li>
+        <li>Donat</li>
+        <li>Paket Hemat</li>
+        <li>Minuman</li>
+      </ul>
+    </aside>
+
+    <main>
+      <h2>Daftar Menu JAJANNMAUDYE</h2>
+      <table>
+        <tr>
+          <th>No</th>
+          <th>Gambar</th>
+          <th>Nama Produk</th>
+          <th>Deskripsi</th>
+          <th>Harga</th>
+          <th>Pemesanan</th>
+        </tr>
+        <tr>
+          <td>1</td>
+          <td><img src="img/ricol.webp" alt="Risol Mayo" /></td>
+          <td>Risol Mayones</td>
+          <td>Isi smoke beef & mayones creamy, gurih dan renyah.</td>
+          <td>Rp5.000</td>
+          <td><a href="pesan.html" class="pesan-btn">Pesan</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><img src="img/risolpedas.jpg" alt="Risol Pedas" /></td>
+          <td>Risol Mayo Pedas</td>
+          <td>Varian pedas dengan saus cabai homemade.</td>
+          <td>Rp5.500</td>
+          <td><a href="pesan.html" class="pesan-btn">Pesan</a></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><img src="img/donatcoklat.jpg" alt="Donat Coklat" /></td>
+          <td>Donat Coklat</td>
+          <td>Donat empuk topping coklat leleh.</td>
+          <td>Rp4.000</td>
+          <td><a href="pesan.html" class="pesan-btn">Pesan</a></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><img src="img/donatkeju.jpg" alt="Donat Keju" /></td>
+          <td>Donat Keju</td>
+          <td>Donat lembut dengan taburan keju premium.</td>
+          <td>Rp4.500</td>
+          <td><a href="pesan.html" class="pesan-btn">Pesan</a></td>
+        </tr>
+      </table>
+    </main>
+
+    <footer>© 2024 JAJANNMAUDYE | Snack Lezat Buatan Homemade</footer>
+  </body>
+</html>
